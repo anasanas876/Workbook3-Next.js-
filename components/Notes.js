@@ -11,39 +11,47 @@ export default function Notes({ roomId, initialNotes = [] }) {
   const [connected, setConnected] = useState(false);
   const wsRef = useRef(null);
 
-  useEffect(() => {
+    useEffect(() => {
+    if (!roomId) return;
     let ws;
     let retry;
+    let pingInterval;
     let cancelled = false;
 
     const connect = () => {
       const token = localStorage.getItem("access");
-      // Change to your original WebSocket URL
       ws = new WebSocket(
-        `wss://workbook2-module2-3.onrender.com/ws/rooms/${roomId}/notes/?token=${token}`
+        `wss://://onrender.com{roomId}/notes/?token=${token}`
       );
       wsRef.current = ws;
 
-      ws.onopen = () => setConnected(true);
+      ws.onopen = () => {
+        if (wsRef.current === ws) setConnected(true);
+        // Send a lightweight ping every 25s so Render's proxy never drops the socket
+        pingInterval = setInterval(() => {
+          if (ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ action: "ping" }));
+          }
+        }, 1000000);
+      };
 
       ws.onmessage = (e) => {
-  console.log("RAW WS DATA:", e.data);
-  const parsed = JSON.parse(e.data);
-  console.log("PARSED:", parsed);
-  const { event, note } = parsed;
-  if (event === "created") {
-    setNotes((prev) =>
-      prev.some((n) => n.id === note.id) ? prev : [...prev, note]
-    );
-  } else if (event === "updated") {
-    setNotes((prev) => prev.map((n) => (n.id === note.id ? note : n)));
-  }
-};
-
+        const { event, note } = JSON.parse(e.data);
+        if (event === "created") {
+          setNotes((prev) =>
+            prev.some((n) => n.id === note.id) ? prev : [...prev, note]
+          );
+        } else if (event === "updated") {
+          setNotes((prev) => prev.map((n) => (n.id === note.id ? note : n)));
+        }
+      };
 
       ws.onclose = () => {
-        setConnected(false);
-        if (!cancelled) retry = setTimeout(connect, 1000);
+        clearInterval(pingInterval);
+        if (wsRef.current === ws) {
+          setConnected(false);
+          if (!cancelled) retry = setTimeout(connect, 1000);
+        }
       };
     };
 
@@ -52,9 +60,11 @@ export default function Notes({ roomId, initialNotes = [] }) {
     return () => {
       cancelled = true;
       clearTimeout(retry);
+      clearInterval(pingInterval);
       ws?.close();
     };
   }, [roomId]);
+
 
   const send = (payload) => {
     const ws = wsRef.current;
