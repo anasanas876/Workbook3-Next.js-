@@ -11,7 +11,7 @@ export default function Notes({ roomId, initialNotes = [] }) {
   const [connected, setConnected] = useState(false);
   const wsRef = useRef(null);
 
-    useEffect(() => {
+      useEffect(() => {
     if (!roomId) return;
     let ws;
     let retry;
@@ -27,12 +27,11 @@ export default function Notes({ roomId, initialNotes = [] }) {
 
       ws.onopen = () => {
         if (wsRef.current === ws) setConnected(true);
-        // Send a lightweight ping every 25s so Render's proxy never drops the socket
         pingInterval = setInterval(() => {
           if (ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ action: "ping" }));
           }
-        }, 1000000);
+        }, 25000);
       };
 
       ws.onmessage = (e) => {
@@ -64,6 +63,7 @@ export default function Notes({ roomId, initialNotes = [] }) {
       ws?.close();
     };
   }, [roomId]);
+
 
 
   const send = (payload) => {
