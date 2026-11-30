@@ -93,7 +93,7 @@ export default function WorkspacePage() {
     
     return (
   <div className={styles.page}>
-    {/* ---------- Header ---------- */}
+   
     <header className={styles.header}>
       <h1 className={styles.pageTitle}>Workspace Rooms</h1>
 
@@ -103,7 +103,7 @@ export default function WorkspacePage() {
     </header>
 
     <div className={styles.layout}>
-      {/* ---------- Rooms (main column) ---------- */}
+      
       <section className={styles.rooms}>
         {loading && <p className={styles.status}>Loading rooms...</p>}
 
@@ -129,7 +129,7 @@ export default function WorkspacePage() {
         </div>
       </section>
 
-      {/* ---------- Projects (side column) ---------- */}
+     
       {(role === "manager" || role === "employee") && (
         <aside className={styles.sidebar}>
           <h2 className={styles.sectionTitle}>Projects List</h2>
