@@ -21,7 +21,7 @@ export default function Notes({ roomId, initialNotes = [] }) {
     const connect = () => {
       const token = localStorage.getItem("access");
       ws = new WebSocket(
-       `wss:// workbook2-module2-3. onrender.com /ws/rooms/$ {roomId} /notes/?token=${token}`
+       `wss://workbook2-module2-3.onrender.com/ws/rooms/${roomId}/notes/?token=${token}`
 
       );
       wsRef.current = ws;
