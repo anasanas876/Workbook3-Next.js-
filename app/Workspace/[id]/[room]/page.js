@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-
+import CreateMessage from "@/components/CreateMessage";
 
 import Notes from "../../../../components/Notes";
 
@@ -42,6 +42,26 @@ export default function RoomPage() {
 
     loadRoom();
   }, [id, room]);
+
+
+  const [token, setToken] = useState(null);
+useEffect(() => {
+  setToken(localStorage.getItem("access"));
+}, []);
+
+<section className={styles.panel}>
+  <h2 className={styles.panelTitle}>Messages</h2>
+
+  <CreateMessage
+    roomId={room}
+    token={token}
+    onMessageCreated={(msg) => setMessages((prev) => [...prev, msg])}
+  />
+
+  <div className={styles.messageList}>...</div>
+</section>
+
+
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
