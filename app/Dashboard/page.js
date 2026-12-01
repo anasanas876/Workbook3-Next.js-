@@ -1,6 +1,5 @@
 "use client";
-
-import styles from "@/components/Notes.module.css";
+import styles from "./Dashboard.module.css";
 import CreateWorkspace from "@/components/CreateWorkspace";
 
 import { useCallback, useEffect, useState } from "react";
@@ -61,41 +60,46 @@ export default function Dashboard() {
   }
 
   return (
-    <div>
-      <div className={styles.title}>
-        <h3>Welcome, {username}</h3>
+  <div className={styles.page}>
+    {/* ---------- Header: greeting + create workspace ---------- */}
+    <header className={styles.header}>
+      <div>
+        <p className={styles.welcome}>Welcome back,</p>
+        <h1 className={styles.username}>{username}</h1>
       </div>
 
-      <div className={styles.button}>
+      <div className={styles.createBox}>
         <CreateWorkspace
           token={token}
           onWorkspaceCreated={() => fetchWorkspaces(token)}
         />
       </div>
+    </header>
 
-      <div>
-        <div className={styles.subtitle}>
-          <h1>My Workspaces</h1>
-        </div>
+    {/* ---------- Workspaces ---------- */}
+    <section>
+      <h2 className={styles.sectionTitle}>My Workspaces</h2>
 
-        {loading && <p>Loading workspaces...</p>}
+      {loading && <p className={styles.status}>Loading workspaces...</p>}
 
-        {!loading && workspaces.length === 0 && <p>No workspaces available.</p>}
+      {!loading && workspaces.length === 0 && (
+        <p className={styles.empty}>No workspaces available.</p>
+      )}
 
-        <div className={styles.workspaceList}>
-          {workspaces.map((workspace, index) => (
-            <div
-              key={workspace.id}
-              onClick={() => handleWorkspaceClick(workspace.id)}
-              className={`${styles.workspaceCard} ${styles[`color${index % 5}`]}`}
-            >
-              <h2 className={styles.workspaceName}>
-                {workspace.title || workspace.name}
-              </h2>
-            </div>
-          ))}
-        </div>
+      <div className={styles.grid}>
+        {workspaces.map((workspace, index) => (
+          <div
+            key={workspace.id}
+            onClick={() => handleWorkspaceClick(workspace.id)}
+            className={`${styles.card} ${styles[`color${index % 5}`]}`}
+          >
+            <h3 className={styles.cardName}>
+              {workspace.title || workspace.name}
+            </h3>
+            <span className={styles.cardHint}>Open workspace</span>
+          </div>
+        ))}
       </div>
-    </div>
-  );
-}
+    </section>
+  </div>
+);}

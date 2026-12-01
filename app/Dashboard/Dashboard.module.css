@@ -1,0 +1,104 @@
+/* Dashboard.module.css  (uses the variables from globals.css) */
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 56px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.welcome {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.username {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.createBox {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 280px;
+}
+
+/* ---------- Workspaces ---------- */
+.sectionTitle {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(27, 36, 48, 0.18);
+}
+
+.cardName {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.cardHint {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* the 5 rotating colors */
+.color0 { background: #2563eb; }
+.color1 { background: #7c3aed; }
+.color2 { background: #059669; }
+.color3 { background: #ea580c; }
+.color4 { background: #db2777; }
+
+/* ---------- Status messages ---------- */
+.status,
+.empty {
+  color: var(--ink-soft);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+  }
+  .createBox {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .username {
+    font-size: 1.5rem;
+  }
+}
